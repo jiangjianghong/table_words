@@ -94,3 +94,44 @@ uv run python app.py
 ```powershell
 uv run pytest -v
 ```
+
+## Docker 容器部署
+
+根目录已提供全国内镜像源的 [Dockerfile](./Dockerfile)、[.dockerignore](./.dockerignore) 与 [docker-compose.yml](./docker-compose.yml)。默认镜像源：
+
+- 基础镜像：`docker.m.daocloud.io/library/python:3.12-slim`
+- APT 源：`mirrors.tuna.tsinghua.edu.cn`
+- PyPI / uv 源：`https://pypi.tuna.tsinghua.edu.cn/simple`
+
+### 1. 构建镜像
+
+```powershell
+docker build -t table-words:latest .
+```
+
+如需切换其他国内镜像源，可通过 `--build-arg` 覆盖：
+
+```powershell
+docker build -t table-words:latest `
+  --build-arg PYTHON_IMAGE=docker.1ms.run/library/python:3.12-slim `
+  --build-arg APT_MIRROR=mirrors.aliyun.com `
+  --build-arg PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple .
+```
+
+### 2. 使用 docker compose 启动
+
+请先确保根目录存在已填好配置的 `config.yaml`（若容器需要连接**宿主机本机 MySQL**，可将 `config.yaml` 中的 `database.host` 设为 `host.docker.internal`）：
+
+```powershell
+docker compose up -d --build
+```
+
+### 3. 使用 docker run 启动
+
+```powershell
+docker run -d --name table-words `
+  -p 5029:5029 `
+  --add-host=host.docker.internal:host-gateway `
+  -v "${PWD}\config.yaml:/app/config.yaml:ro" `
+  table-words:latest
+```

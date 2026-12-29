@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+.pytest_cache
+__pycache__
+*.py[cod]
+*.egg-info
+.vscode
+.idea
+config.yaml
+tests
+api.md
+openapi.json
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore

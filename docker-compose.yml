@@ -1,0 +1,17 @@
+services:
+  table-words:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: table-words:latest
+    container_name: table-words
+    restart: unless-stopped
+    ports:
+      - "5029:5029"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - TZ=Asia/Shanghai
+      - TABLE_WORDS_CONFIG=/app/config.yaml
