@@ -1,0 +1,43 @@
+# 服务配置
+server:
+  host: "0.0.0.0"
+  port: 5029
+
+# LLM配置
+llm:
+  base_url: "http://your-llm-host:port/v1"
+  api_key: "your-api-key"
+  model: "qwen3.5-122b-a10b"
+  temperature: 0.1
+  max_tokens: 16384
+  timeout: 120
+  reasoning_effort: "none"  # OpenAI 思考程度参数: none | low，默认 none
+  batch_size: 10  # 并行调用模型的并发数
+  max_retries: 2  # 单行模型调用失败重试次数
+  retry_base_delay: 1.0  # 重试基础退避秒数
+  save_raw_output: false  # 是否在数据库留存模型原始输出
+
+# MySQL 数据库配置
+database:
+  host: "127.0.0.1"
+  port: 3306
+  user: "root"
+  password: "your-password"
+  database: "table_words"
+  pool_size: 15
+  max_overflow: 25
+
+# 校验默认配置
+check:
+  strictness: "normal"  # loose | normal | strict
+  default_ignore_fields: []
+  default_whitelist_terms: []
+  default_custom_rules: []
+  skip_empty_rows: true
+  max_rows_per_request: 1000
+
+# 异步回调配置
+callback:
+  timeout: 15
+  max_retries: 3
+  retry_delays: [2, 6, 18]
